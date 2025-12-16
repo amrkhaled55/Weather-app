@@ -1,0 +1,289 @@
+/* !variables */
+:root {
+  --light-black: #2a2a2a;
+  --dark-black: #101014;
+  --light-yellow: #f6d58e;
+  --dark-yellow: #e3bb62;
+  --light-white: #f1f1f1;
+  --mid-gray: #737377;
+}
+/* #### Global Rules ##### */
+a,li{
+    list-style: none;
+    text-decoration: none;
+}
+::selection{
+    background-color: #fff;
+    color: var(--dark-black);
+}
+::-webkit-scrollbar {
+  height: 16px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #333;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+    background-color: #aaa;
+    border-radius: 10px;
+}
+body{
+    background-image: url("../images/nikolas-noonan-fQM8cbGY6iQ-unsplash.jpg");
+    min-height: 100dvh;
+    background-size: cover;
+    background-position: center;
+      font-family: 'Inter', sans-serif;
+}
+header .search{
+    position: absolute;
+    top: 10px;
+    left: 13px;
+}
+header .searchCity {
+    min-width: 50%;
+}
+header .searchCity input{
+    padding-inline:42px;
+    background-color: var(--light-white);
+    border: 1px solid var(--mid-gray);
+   font-style: italic;
+}
+header i{
+    font-size: 18px;
+    color: var(--dark-black);
+}
+.form-control:focus {
+    border-color: var(--dark-black) !important;
+    box-shadow: none;
+  
+}
+/* ===== Start Details of The Weather */
+section.forecast {
+  padding-block: 20px;
+}
+
+.forecast-data {
+  padding-bottom: 20px;
+  overflow-x: auto;       
+  overflow-y: hidden;  
+}
+
+.forecast-data h2 {
+  padding-bottom: 20px;
+  color: #fff;
+}
+
+.forecast-cards {
+  display: flex;
+  gap: 15px;
+  min-width: max-content;
+  padding-bottom: 10px;
+}
+
+.forecast-cards .card {
+  background-color: var(--light-black);
+  border-radius: 30px;
+  transition: flex-grow 100ms;
+  color: #fff;
+}
+
+.forecast-cards .card .card-header {
+  padding: 15px 20px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 17px;
+  font-weight: 500;
+  position: relative;
+}
+
+.forecast-cards .card:not(.active) .card-header::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 5px;
+  width: 50%;
+  background-color: var(--light-white);
+  height: 1px;
+}
+
+.card .card-header .time {
+  font-family: "Kardust";
+  font-weight: 700;
+  display: none;
+}
+
+.forecast-cards .card .card-body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.card .card-body img {
+  width: 80px;
+}
+
+.card .card-body .degree {
+  font-size: 35px;
+  font-family: "Kardust";
+  font-weight: 700;
+}
+
+.card .card-data {
+  padding: 0 20px 13px;
+  display: none;
+}
+
+.card .card-data ul:nth-child(2) {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.card .card-data ul li {
+  font-size: 15px;
+}
+
+.card .card-data ul li span {
+  font-size: 14px;
+  font-family: "Kardust";
+  font-weight: 700;
+}
+
+.forecast-cards .card.active {
+  min-width: 450px;
+  background-color: var(--light-yellow);
+  color: var(--dark-black);
+  flex-grow: 1;
+}
+
+.card.active .card-header {
+  background-color: var(--dark-yellow);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.card.active .card-header .time {
+  display: block;
+}
+
+.forecast-cards .card.active .card-body {
+  padding: 5px 15px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.card.active .card-body .degree {
+  font-size: 65px;
+}
+
+.card.active .card-body img {
+  width: 100px;
+  order: 10;
+}
+
+.card.active .card-data {
+  display: flex;
+  justify-content: space-between;
+}
+
+.rain-chance {
+  padding: 10px 10px 10px 20px;
+  color: #fff;
+}
+
+.rain-day-hours {
+  height: 100%;
+  padding: 20px 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.rain-day-hours .clock {
+  /* height: 100%; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rain-day-hours .clock .bar {
+  width: 15px;
+  height: 150px;
+  background-color: var(--light-black);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column-reverse;
+  flex-grow: 1;
+}
+
+.rain-day-hours .clock .percent {
+  width: 100%;
+  height: 0%;
+  background-color: var(--dark-yellow);
+  border-radius: inherit;
+}
+
+.rain-day-hours .clock p {
+  margin-top: 10px;
+}
+/* ===== end Details of The Weather */
+.cities  h2{
+     font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      font-size: 40px;
+}
+.cities .item-img{
+    border-radius: 40px;
+    padding: 0 !important;
+    display: flex;
+    gap: 10px;
+}
+.cities .item-img img{
+    border-radius: 40px;
+    transition: 0.5s ;
+    height: 300px !important;
+    object-fit: cover;
+    cursor: pointer;
+}
+.cities .items .item-img:hover img{
+    transform: scale(1.1);
+}
+.cities  p{
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-top: 15px;
+}
+.cities  p span{
+  font-size: 17px;
+}
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--dark-black);
+  cursor: pointer;
+  transition: 0.3s ease;
+  opacity: 0; /* 👈 مخفي افتراضياً */
+  pointer-events: none; /* 👈 علشان ما يتفاعلش قبل ما يظهر */
+  z-index: 10;
+}
+
+.item-img:hover .delete-btn,
+.delete-btn:hover {
+  opacity: 1; /* 👈 يظهر وقت hover على الصورة أو الزر نفسه */
+  pointer-events: all; /* 👈 يبدأ يتفاعل */
+}
+
